@@ -125,13 +125,19 @@ def main():
     print("  Biblioteca Multimedia de Piter - Extractor")
     print("=" * 60)
 
-    # Verify
+    # Verify - if Plex unreachable, keep existing metadata.json
     try:
         urllib.request.urlopen(f"{PLEX_URL}/identity?X-Plex-Token={PLEX_TOKEN}", timeout=5)
         print("✓ Plex conectado\n")
     except Exception as e:
-        print(f"✗ Error: {e}")
-        sys.exit(1)
+        print(f"⚠ Plex no alcanzable ({e})")
+        if METADATA_FILE.exists():
+            print(f"ℹ Manteniendo metadata.json existente ({METADATA_FILE.stat().st_size // 1024} KB)")
+            print("=" * 60)
+            return
+        else:
+            print("✗ No hay metadata.json previo y Plex no es alcanzable")
+            sys.exit(1)
 
     sections = api_json("/library/sections")
     dirs = sections.get('Directory', [])
