@@ -1,0 +1,6 @@
+# Biblioteca Multimedia de Piter
+*.pyc
+__pycache__/
+.env
+.vscode/
+.idea/

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Multimedia de Piter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>🎬 Biblioteca Multimedia de Piter</h1>
+            <p class="subtitle" id="stats">Cargando...</p>
+        </div>
+    </header>
+
+    <nav class="toolbar">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="🔍 Buscar por título, director, actor..." autocomplete="off">
+        </div>
+        <div class="filters">
+            <div class="filter-group">
+                <label>Tipo:</label>
+                <select id="filterType">
+                    <option value="all">Todos</option>
+                    <option value="movie">🎬 Películas</option>
+                    <option value="show">📺 Series</option>
+                    <option value="artist">🎵 Música</option>
+                    <option value="other">📹 Otros</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Género:</label>
+                <select id="filterGenre">
+                    <option value="all">Todos</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Ordenar:</label>
+                <select id="sortBy">
+                    <option value="title">Título A-Z</option>
+                    <option value="title-desc">Título Z-A</option>
+                    <option value="year-desc">Más reciente</option>
+                    <option value="year-asc">Más antiguo</option>
+                    <option value="rating-desc">Mejor valorada</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="results-count" id="resultsCount"></div>
+        <div class="grid" id="grid"></div>
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Cargando biblioteca...</p>
+        </div>
+        <div class="no-results" id="noResults" style="display:none">
+            <p>😔 No se encontraron resultados</p>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-body">
+                <div class="modal-poster" id="modalPoster"></div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta" id="modalMeta"></div>
+                    <div class="modal-rating" id="modalRating"></div>
+                    <p class="modal-summary" id="modalSummary"></p>
+                    <div class="modal-extra" id="modalExtra"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Biblioteca Multimedia de Piter · Actualizado automáticamente · <span id="lastUpdate"></span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

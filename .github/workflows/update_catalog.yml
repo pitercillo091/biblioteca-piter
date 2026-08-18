@@ -1,0 +1,43 @@
+name: Actualizar Catálogo Plex
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'  # Primer día de cada mes a medianoche
+  workflow_dispatch:  # Activación manual desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Extract Plex metadata
+        env:
+          PLEX_URL: ${{ secrets.PLEX_URL }}
+          PLEX_TOKEN: ${{ secrets.PLEX_TOKEN }}
+        run: python extract_metadata.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No hay cambios para commit"
+          else
+            git commit -m "🔄 Actualización automática del catálogo - $(date +'%Y-%m-%d %H:%M')"
+            git push
+          fi

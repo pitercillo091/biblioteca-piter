@@ -1,0 +1,8 @@
+{
+    "title": "Biblioteca Multimedia de Piter",
+    "subtitle": "Mi colección personal de películas, series y música",
+    "accentColor": "#e94560",
+    "bgGradient": ["#1a1a2e", "#16213e", "#0f3460"],
+    "plexUrl": "http://192.168.0.12:32400",
+    "plexToken": ""
+}
